@@ -305,7 +305,12 @@ body.menu-open{overflow:hidden}
 
 <header class="hero" id="home">
 <div class="hero-bgwrap" aria-hidden="true">
-<div class="hero-bg-inner is-active" data-hero-slide><img src="images/b1_v1.png_d133236f.jpg" alt="" class="hero-bg"></div>
+<div class="hero-bg-inner is-active" data-hero-slide>
+<picture>
+<source media="(max-width:860px)" srcset="images/b1_v1.png_d133236f.jpg_4cbd7869.jpg">
+<img src="images/b1_v1.png_d133236f.jpg" alt="" class="hero-bg">
+</picture>
+</div>
 <div class="hero-bg-inner" data-hero-slide="1">
 <picture>
 <source media="(max-width:860px)" srcset="images/b2.png_e52d1f2a.jpg">
@@ -325,12 +330,12 @@ body.menu-open{overflow:hidden}
 <button type="button" role="tab" aria-label="Show slide 3" aria-selected="false" data-hero-dot="2"></button>
 </div>
 <div class="hero-content">
-<h1 class="hero-h1" data-hero-heading><span class="ln" data-split>FROM SOURCE TO</span><span class="ln" data-split><em>SOUL</em></span>
+<h1 class="hero-h1" data-hero-heading><span class="ln" data-split>PURENESS DEFINES<em>US</em> </span><span class="ln" data-split><em></em></span>
 
 </h1>
 <div class="btns" data-r><a class="btn" href="#story">Our Source</a></div>
 </div>
-<div class="hero-side">From source to soul</div>
+<div class="hero-side">From source <br>to soul</div>
 </header>
 
 <div class="mq" aria-hidden="true"><div>From source to soul<i>●</i>Devine Cares for You<i>●</i>Prepared still water<i>●</i>From source to soul<i>●</i>Devine Cares for You<i>●</i>Prepared still water<i>●</i></div></div>
@@ -498,7 +503,7 @@ const hero=document.querySelector(".hero");if(!hero)return;
 const slides=[...hero.querySelectorAll("[data-hero-slide]")],dots=[...hero.querySelectorAll("[data-hero-dot]")];
 const heading=hero.querySelector("[data-hero-heading]");
 const headings=[
- ["FROM SOURCE TO","SOUL"],
+ ["PURENESS DEFINES US ",""],
  ["ROOTED IN","PURITY"],
  ["CARE FOR","EVERYONE"]
 ];
