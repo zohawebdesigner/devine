@@ -82,8 +82,10 @@ nav.solid .nav-right{margin-top:0}
 /* ===== HERO — proportions taken from the reference screenshot ===== */
 .hero{position:relative;height:47.75vw;min-height:520px;max-height:1000px;display:flex;align-items:flex-start;overflow:visible;color:#fff;isolation:isolate}
 .hero-bgwrap{position:absolute;inset:0;overflow:hidden;z-index:0}
-.hero-bg-inner{position:absolute;inset:-4% -4%;will-change:transform}
-.hero-bg{width:100%;height:100%;object-fit:cover;object-position:center;display:block;animation:heroZoom 16s ease-in-out infinite alternate;transform-origin:50% 60%;will-change:transform}
+.hero-bg-inner{position:absolute;inset:-4% -4%;will-change:transform;opacity:0;transition:opacity 1.2s ease-in-out}
+.hero-bg-inner.is-active{opacity:1;z-index:1}
+.hero-bg-inner.is-active .hero-bg{animation:heroZoom 16s ease-in-out infinite alternate}
+.hero-bg{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transform-origin:50% 60%;will-change:transform}
 @keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.14)}}
 .hero-bgwrap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,16,38,.55) 0%,rgba(4,16,38,.08) 38%,rgba(4,16,38,.15) 60%,rgba(3,12,30,.6) 100%);pointer-events:none}
 .hero-wave-bottom{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:10.96vw;min-height:92px;z-index:2;pointer-events:none;display:block}
@@ -93,6 +95,8 @@ nav.solid .nav-right{margin-top:0}
 .hero-content{position:relative;z-index:4;padding:0 7.58vw;max-width:72%;margin-top:11.8vw}
 .hero-h1{font-family:"Oswald",Arial,sans-serif;font-weight:700;font-size:clamp(34px,9.2vw,134px);line-height:1.02;letter-spacing:-.02em;color:#fff;position:relative}
 .hero-h1 em{color:var(--sky)}
+.hero-h1.is-changing{opacity:0;transform:translateY(8px)}
+.hero-h1{transition:opacity .55s ease,transform .55s ease}
 .hero-acc{position:absolute;pointer-events:none;color:var(--sky)}
 .hero-acc.a1{width:2.4vw;height:2.4vw;min-width:22px;min-height:22px;top:-.4vw;right:-3.2vw;opacity:.9}
 .hero-acc.a2{width:1.9vw;height:1.9vw;min-width:17px;min-height:17px;bottom:1.2vw;right:-2.6vw;opacity:.85}
@@ -257,6 +261,12 @@ body.menu-open{overflow:hidden}
 .drop img{display:block;width:100%;height:auto}
 @media(max-width:700px){.fin{margin:14px;padding:64px 22px 24px}.fin.bgsec{background-image:url("images/hero-stream.jpg_b5d93329.jpg")!important;background-size:cover;background-position:center;background-attachment:scroll}.fin.bgsec::before{background:linear-gradient(180deg,rgba(37,54,56,.68),rgba(12,18,19,.78))}.fin h2{font-size:clamp(36px,12vw,58px)!important;line-height:.98}.fin p{font-size:15px}.fin .btns{justify-content:center;margin-top:26px}.fin .btns .btn{width:100%;justify-content:center;text-align:center}.ft{margin-top:64px;padding-top:28px;grid-template-columns:1fr!important;gap:28px}.ft>div{width:100%}.ft h5{margin-bottom:10px}.ft li{font-size:14px}.ft p{font-size:14px!important}.ft .btns{justify-content:flex-start}.ft .btns .btn{width:auto}.cp{text-align:center;font-size:12px;margin-top:30px}}
 @media(max-width:480px){.fin{margin:8px;border-radius:32px;padding:56px 18px 20px}.fin h2{font-size:clamp(32px,11.5vw,46px)!important}.ft{margin-top:52px}.ft .logo-ft{height:34px}.ft .btns .btn{width:100%}}
+.hero-slider-dots{position:absolute;z-index:5;left:7.58vw;bottom:3.2vw;display:flex;gap:10px}
+.hero-slider-dots button{width:10px;height:10px;padding:0;border:2px solid #fff;border-radius:50%;background:transparent;cursor:pointer;transition:.35s ease}
+.hero-slider-dots button.is-active{background:var(--sky);border-color:var(--sky);transform:scale(1.25)}
+@media(max-width:860px){.hero-slider-dots{left:22px;bottom:22vw}}
+.hero-bg-inner[data-hero-slide="1"]{position:absolute;isolation:isolate}
+.hero-bg-inner picture{display:block;width:100%;height:100%}
 </style>
 </head>
 <body>
@@ -295,18 +305,27 @@ body.menu-open{overflow:hidden}
 
 <header class="hero" id="home">
 <div class="hero-bgwrap" aria-hidden="true">
-<div class="hero-bg-inner">
+<div class="hero-bg-inner is-active" data-hero-slide><img src="images/b1_v1.png_d133236f.jpg" alt="" class="hero-bg"></div>
+<div class="hero-bg-inner" data-hero-slide="1">
 <picture>
-<source media="(max-width:700px)" srcset="images/b1_v1.png_d133236f.jpg_4cbd7869.jpg">
-<source media="(max-width:700px)" srcset="convert_thsi_in_this_ratio_b5ff94bf.jpg">
-<img src="images\b1_v1.png_d133236f.jpg" alt="" class="hero-bg">
+<source media="(max-width:860px)" srcset="images/b2.png_e52d1f2a.jpg">
+<img src="images/b2.png" alt="" class="hero-bg">
+</picture>
+</div>
+<div class="hero-bg-inner" data-hero-slide="2">
+<picture>
+<source media="(max-width:860px)" srcset="images/b3.png_11e0c9ab.jpg">
+<img src="images/b3.png" alt="" class="hero-bg">
 </picture>
 </div>
 </div>
-<svg class="hero-wave-bottom" viewBox="0 0 1332 146" preserveAspectRatio="none" aria-hidden="true"><path d="M0,115 C50.0,114.3 200.0,114.3 300,111 C400.0,107.7 500.0,104.5 600,95 C700.0,85.5 810.0,64.3 900,54 C990.0,43.7 1068.0,37.3 1140,33 C1212.0,28.7 1300.0,28.8 1332,28 L1332,146 L0,146 Z"/></svg>
-
+<div class="hero-slider-dots" role="tablist" aria-label="Homepage hero slides">
+<button class="is-active" type="button" role="tab" aria-label="Show slide 1" aria-selected="true" data-hero-dot="0"></button>
+<button type="button" role="tab" aria-label="Show slide 2" aria-selected="false" data-hero-dot="1"></button>
+<button type="button" role="tab" aria-label="Show slide 3" aria-selected="false" data-hero-dot="2"></button>
+</div>
 <div class="hero-content">
-<h1 class="hero-h1"><span class="ln" data-split>ROOTED IN</span><span class="ln" data-split><em>PURITY</em></span>
+<h1 class="hero-h1" data-hero-heading><span class="ln" data-split>FROM SOURCE TO</span><span class="ln" data-split><em>SOUL</em></span>
 
 </h1>
 <div class="btns" data-r><a class="btn" href="#story">Our Source</a></div>
@@ -473,22 +492,55 @@ const $=(s,c=document)=>[...c.querySelectorAll(s)];
 const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 /* split words into masked spans */
 $("[data-split]").forEach(el=>{const out=[];el.childNodes.forEach(n=>{const em=n.nodeType===1&&n.tagName==="EM";const t=(n.textContent||"").trim();if(!t)return;t.split(/\s+/).forEach(w=>out.push(`<span class="w"><span class="wi">${em?`<em>${w}</em>`:w}</span></span>`))});if(out.length)el.innerHTML=out.join(" ")});
+/* hero cross-fade slider */
+(function heroSlider(){
+const hero=document.querySelector(".hero");if(!hero)return;
+const slides=[...hero.querySelectorAll("[data-hero-slide]")],dots=[...hero.querySelectorAll("[data-hero-dot]")];
+const heading=hero.querySelector("[data-hero-heading]");
+const headings=[
+ ["FROM SOURCE TO","SOUL"],
+ ["ROOTED IN","PURITY"],
+ ["CARE FOR","EVERYONE"]
+];
+let headingTimer=null;
+if(!slides.length)return;
+let current=0,timer=null;
+function show(n,userAction=false){
+ current=(n+slides.length)%slides.length;
+ slides.forEach((slide,i)=>{slide.classList.toggle("is-active",i===current);slide.setAttribute("aria-hidden",String(i!==current))});
+ dots.forEach((dot,i)=>{dot.classList.toggle("is-active",i===current);dot.setAttribute("aria-selected",String(i===current))});
+ if(heading){
+  heading.classList.add("is-changing");
+  if(headingTimer)clearTimeout(headingTimer);
+  headingTimer=setTimeout(()=>{
+   const [first,em]=headings[current];
+   heading.innerHTML=`<span class="ln">${first}</span><span class="ln"><em>${em}</em></span>`;
+   heading.classList.remove("is-changing");
+  },rm?0:220);
+ }
+ if(userAction)restart();
+}
+function restart(){
+ if(timer)clearTimeout(timer);
+ timer=null;
+ if(rm)return;
+ timer=setTimeout(()=>{show(current+1,false);restart()},5500);
+}
+dots.forEach((dot,i)=>dot.addEventListener("click",()=>show(i,true)));
+hero.addEventListener("mouseleave",restart);
+hero.addEventListener("keydown",e=>{if(e.key==="ArrowRight")show(current+1,true);if(e.key==="ArrowLeft")show(current-1,true)});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){if(timer)clearTimeout(timer);timer=null}else restart()});
+show(0);restart();
+})();
 /* hero parallax: bg and bottle drift at different speeds while the hero is in view */
 (function heroParallax(){
 const hero=document.querySelector(".hero");if(!hero)return;
-const bgInner=hero.querySelector(".hero-bg-inner"),bottle=hero.querySelector(".hero-bottle");
-if(rm||!bgInner||!bottle)return;
+const bgInner=hero.querySelector(".hero-bg-inner.is-active");
+if(rm||!bgInner)return;
 let ticking=false;
-function apply(){const r=hero.getBoundingClientRect();const y=Math.min(Math.max(-r.top,0),r.height);bgInner.style.transform=`translateY(${y*.16}px)`;bottle.style.transform=`translateY(${y*-.12}px)`;ticking=false}
+function apply(){const r=hero.getBoundingClientRect();const y=Math.min(Math.max(-r.top,0),r.height);hero.querySelectorAll(".hero-bg-inner").forEach(el=>{el.style.transform=`translateY(${y*.16}px)`});ticking=false}
 function onScroll(){if(!ticking){requestAnimationFrame(apply);ticking=true}}
 window.addEventListener("scroll",onScroll,{passive:true});apply();
-})();
-/* nav: curved band at the top, compact solid bar once past the hero */
-(function navShrink(){
-const n=document.getElementById("nav"),hero=document.querySelector(".hero");if(!n||!hero)return;
-let t=false;
-const upd=()=>{n.classList.toggle("solid",scrollY>hero.offsetHeight-140);t=false};
-addEventListener("scroll",()=>{if(!t){requestAnimationFrame(upd);t=true}},{passive:true});upd();
 })();
 if(!window.gsap||!window.ScrollTrigger){return}
 gsap.registerPlugin(ScrollTrigger);
@@ -581,11 +633,10 @@ function render(){
 cylinder.style.transform=`translateZ(${-radius}px) rotateY(${-rotation}deg)`;
 cylinder.querySelectorAll('.ow-card').forEach(c=>c.classList.toggle('is-active',Number(c.dataset.index)===activeIndex));
 [...dotsEl.children].forEach((d,i)=>d.classList.toggle('on',i===activeIndex));
-updateCopy();
 }
 function updateCopy(){
 const p=products[activeIndex];
-titleEl.style.opacity=0;titleEl.style.transform='translateY(6px)';
+ titleEl.style.opacity=0;titleEl.style.transform='translateY(6px)';
 setTimeout(()=>{
 titleEl.textContent=p.name;descEl.textContent=p.desc;
 tagEl.textContent=String(activeIndex+1).padStart(2,'0')+' / '+String(count).padStart(2,'0');
