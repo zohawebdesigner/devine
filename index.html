@@ -251,11 +251,12 @@ body.menu-open{overflow:hidden}
 .fin.bgsec::before{background:linear-gradient(180deg,rgba(37, 54, 56, 0.68),rgba(12,18,19,.78))}
 .bgsec>*{position:relative;z-index:1}
 .bgsec>.wv,.bgsec>.drop{position:absolute}
-@media(max-width:700px){.bgsec{background-attachment:scroll}}
+/* Decorative drops use their inline width to stay compact on the homepage. */
 .drop-field{position:relative;overflow:hidden}
 .drop{position:absolute;pointer-events:none;z-index:1;filter:drop-shadow(0 12px 14px rgba(7,40,90,.28));will-change:transform}
 .drop img{display:block;width:100%;height:auto}
-.life>.drop,.bgsec>.drop{position:absolute}
+@media(max-width:700px){.fin{margin:14px;padding:64px 22px 24px}.fin.bgsec{background-image:url("images/hero-stream.jpg_b5d93329.jpg")!important;background-size:cover;background-position:center;background-attachment:scroll}.fin.bgsec::before{background:linear-gradient(180deg,rgba(37,54,56,.68),rgba(12,18,19,.78))}.fin h2{font-size:clamp(36px,12vw,58px)!important;line-height:.98}.fin p{font-size:15px}.fin .btns{justify-content:center;margin-top:26px}.fin .btns .btn{width:100%;justify-content:center;text-align:center}.ft{margin-top:64px;padding-top:28px;grid-template-columns:1fr!important;gap:28px}.ft>div{width:100%}.ft h5{margin-bottom:10px}.ft li{font-size:14px}.ft p{font-size:14px!important}.ft .btns{justify-content:flex-start}.ft .btns .btn{width:auto}.cp{text-align:center;font-size:12px;margin-top:30px}}
+@media(max-width:480px){.fin{margin:8px;border-radius:32px;padding:56px 18px 20px}.fin h2{font-size:clamp(32px,11.5vw,46px)!important}.ft{margin-top:52px}.ft .logo-ft{height:34px}.ft .btns .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -296,6 +297,7 @@ body.menu-open{overflow:hidden}
 <div class="hero-bgwrap" aria-hidden="true">
 <div class="hero-bg-inner">
 <picture>
+<source media="(max-width:700px)" srcset="images/b1_v1.png_d133236f.jpg_4cbd7869.jpg">
 <source media="(max-width:700px)" srcset="convert_thsi_in_this_ratio_b5ff94bf.jpg">
 <img src="images\b1_v1.png_d133236f.jpg" alt="" class="hero-bg">
 </picture>
@@ -622,6 +624,8 @@ scene.addEventListener('mousemove',e=>{tooltipText.textContent=dragging?'Release
 scene.addEventListener('mouseleave',hideTooltip);
 scene.addEventListener('mousedown',()=>{tooltipText.textContent='Release to drop'});
 window.addEventListener('mouseup',()=>{tooltipText.textContent='Drag to explore'});
+render();
+if(!rm)startAuto();
 })();
 })();
 </script>

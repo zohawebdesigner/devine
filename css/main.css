@@ -92,7 +92,8 @@ body.menu-open{overflow:hidden}
 .page-hero .sub{max-width:620px;margin:0 auto;padding:0 clamp(24px,7vw,110px);opacity:.9;text-align:center;position:relative;z-index:2}
 .page-hero-wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:10.5vw;min-height:80px;pointer-events:none;display:block;z-index:1}
 .page-hero-wave path{fill:var(--mist)}
-@media(max-width:860px){.page-hero{height:auto;min-height:74vh;max-height:none;padding:30vw 0 34vw;background-attachment:scroll}.zoom-stage{padding:0 22px}}
+@media(max-width:860px){.page-hero{height:auto;min-height:74vh;max-height:none;padding:30vw 0 34vw;background-attachment:scroll}.zoom-stage{padding:0 22px}.page-hero .eye{width:100%;max-width:calc(100% - 32px);margin:0 auto 8px;padding:0 16px;gap:8px;flex-wrap:nowrap;justify-content:center;font-size:10px;letter-spacing:.09em;text-align:center}.page-hero .eye b{flex:none;font-size:10px}.page-hero .eye span{min-width:0}.page-hero .eye::after{width:20px;min-width:20px}}
+@media(max-width:480px){.page-hero .eye{max-width:calc(100% - 24px);padding:0 12px;gap:6px;font-size:9px}.page-hero .eye b{font-size:9px}.page-hero .eye::after{width:14px;min-width:14px}}
 /* ===== drop-field parallax drops ===== */
 .drop-field{position:relative;overflow:hidden}
 .drop{position:absolute;pointer-events:none;z-index:1;filter:drop-shadow(0 12px 14px rgba(7,40,90,.28));will-change:transform}
@@ -241,3 +242,28 @@ details p{padding:0 0 28px;max-width:700px;opacity:.8}
 .bgsec>.drop{position:absolute}
 @media(max-width:700px){.bgsec{background-attachment:scroll}}
 .bgsec>.wv{position:absolute}
+/* ===== mobile footer ===== */
+@media(max-width:700px){
+.fin{margin:14px;padding:64px 22px 24px}
+.fin.bgsec{background-image:url("../images/hero-stream.jpg_b5d93329.jpg")!important;background-size:cover;background-position:center;background-attachment:scroll}
+.fin.bgsec::before{background:linear-gradient(180deg,rgba(37,54,56,.68),rgba(12,18,19,.78))}
+.fin h2{font-size:clamp(36px,12vw,58px)!important;line-height:.98}
+.fin p{font-size:15px;max-width:520px}
+.fin .btns{justify-content:center;margin-top:26px}
+.fin .btns .btn{width:100%;justify-content:center;text-align:center}
+.ft{margin-top:64px;padding-top:28px;grid-template-columns:1fr!important;gap:28px;text-align:left}
+.ft>div{width:100%}
+.ft h5{margin-bottom:10px}
+.ft li{font-size:14px}
+.ft p{font-size:14px!important}
+.ft .btns{justify-content:flex-start}
+.ft .btns .btn{width:auto}
+.cp{text-align:center;font-size:12px;margin-top:30px}
+}
+@media(max-width:480px){
+.fin{margin:8px;border-radius:32px;padding:56px 18px 20px}
+.fin h2{font-size:clamp(32px,11.5vw,46px)!important}
+.ft{margin-top:52px}
+.ft .logo-ft{height:34px}
+.ft .btns .btn{width:100%}
+}
